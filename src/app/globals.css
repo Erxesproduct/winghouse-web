@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+:root {
+  --wh-red: #eb4235;
+  --wh-orange: #f7941d;
+  --wh-yellow: #ffd11a;
+  --wh-green: #7ec238;
+  --wh-sky: #2b8be9;
+  --wh-cobalt: #36489e;
+  --wh-pink: #ff6ea9;
+  --wh-cloud: #fffbf2;
+  --wh-sky-tint: #eef7ff;
+  --wh-ink: #243066;
+  --wh-muted: #5d6894;
+}
+
+@theme inline {
+  --font-sans: var(--font-nunito), "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-comfortaa), "Comfortaa", ui-rounded, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--wh-cloud);
+  color: var(--wh-ink);
+}
+
+body {
+  background: radial-gradient(circle at 8% 0%, rgba(135, 206, 250, 0.22), transparent 36%),
+    radial-gradient(circle at 92% 10%, rgba(255, 209, 26, 0.18), transparent 34%),
+    radial-gradient(circle at 50% 45%, rgba(255, 110, 169, 0.08), transparent 45%),
+    var(--wh-cloud);
+  color: var(--wh-ink);
+  font-family: var(--font-nunito), "Nunito", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--font-comfortaa), "Comfortaa", ui-rounded, sans-serif;
+}
+
+/* Signature WINGHOUSE 5-Color Rainbow Bar */
+.wh-rainbow-bar {
+  background: linear-gradient(
+    90deg,
+    #eb4235 0%,
+    #eb4235 18%,
+    #f7941d 18%,
+    #f7941d 38%,
+    #ffd11a 38%,
+    #ffd11a 58%,
+    #8dc63f 58%,
+    #8dc63f 78%,
+    #2b8be9 78%,
+    #36489e 100%
+  );
+}
+
+/* Puffy 3D Toy Buttons */
+.toy-btn-yellow {
+  background: linear-gradient(180deg, #ffe047 0%, #ffc815 100%);
+  color: #243066;
+  border: 2px solid #e6a800;
+  box-shadow: 0 4px 0 #d99700, 0 10px 20px -8px rgba(247, 148, 29, 0.55);
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease;
+}
+.toy-btn-yellow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #d99700, 0 14px 24px -8px rgba(247, 148, 29, 0.65);
+}
+.toy-btn-yellow:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #d99700;
+}
+
+.toy-btn-coral {
+  background: linear-gradient(180deg, #ff6357 0%, #eb4235 100%);
+  color: #ffffff;
+  border: 2px solid #d42e21;
+  box-shadow: 0 4px 0 #ba2418, 0 10px 20px -8px rgba(235, 66, 53, 0.5);
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease;
+}
+.toy-btn-coral:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #ba2418, 0 14px 24px -8px rgba(235, 66, 53, 0.55);
+}
+.toy-btn-coral:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #ba2418;
+}
+
+.toy-btn-blue {
+  background: linear-gradient(180deg, #4b61c9 0%, #36489e 100%);
+  color: #ffffff;
+  border: 2px solid #26357c;
+  box-shadow: 0 4px 0 #1f2b66, 0 10px 20px -8px rgba(54, 72, 158, 0.45);
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 180ms ease;
+}
+.toy-btn-blue:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #1f2b66, 0 14px 24px -8px rgba(54, 72, 158, 0.52);
+}
+.toy-btn-blue:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #1f2b66;
+}
+
+/* Cute Sticker Card */
+.kids-card {
+  background: #ffffff;
+  border: 2px solid #e6ecf8;
+  box-shadow: 0 10px 26px -14px rgba(54, 72, 158, 0.18), 0 4px 0 #eef3fb;
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 240ms ease, box-shadow 260ms ease;
+}
+.kids-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffd11a;
+  box-shadow: 0 18px 34px -14px rgba(54, 72, 158, 0.24), 0 6px 0 #ffe88a;
+}
+
+/* Soft Storybook Play Animations */
+@keyframes cloudFloat {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-8px) translateX(6px);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16) rotate(12deg);
+  }
+}
+
+.animate-cloud {
+  animation: cloudFloat 6.5s ease-in-out infinite;
+}
+
+.animate-star {
+  animation: starTwinkle 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud,
+  .animate-star {
+    animation: none !important;
+  }
+}
